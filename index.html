@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parrilla Don Brasa | Carnes asadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --piedra: #e7e5e1;
+    --carbon: #2a2522;
+    --brasa: #c2410c;
+    --sal: #fafaf9;
+    --chimichurri: #4a6b2a;
+    --titulo: "Bitter", Georgia, serif;
+    --texto: "Work Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--texto); background: var(--piedra); color: var(--carbon); line-height: 1.6; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--chimichurri); outline-offset: 3px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw; }
+  .logo { font-family: var(--titulo); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+  nav { display: flex; gap: 24px; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--brasa); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px 6vw 80px; }
+  .hero h1 { font-family: var(--titulo); font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.05; }
+  .hero p { margin: 24px 0 32px; max-width: 46ch; font-size: 1.1rem; }
+  .boton { display: inline-block; background: var(--brasa); color: var(--sal); padding: 14px 28px; border-radius: 4px; font-weight: 600; text-decoration: none; }
+  .boton:hover { background: #9a3412; }
+
+  .foto-hero { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; box-shadow: 0 20px 40px rgba(42, 37, 34, .35); background: var(--carbon); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Secciones */
+  section { padding: 70px 6vw; }
+  h2 { font-family: var(--titulo); font-weight: 800; font-size: 2.2rem; margin-bottom: 8px; }
+  .intro { margin-bottom: 36px; max-width: 55ch; }
+
+  .menu { background: var(--sal); }
+  .corte { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid #cfccc6; max-width: 820px; }
+  .corte h3 { font-family: var(--titulo); font-size: 1.25rem; font-weight: 500; }
+  .corte p { color: #5c554f; font-size: .95rem; }
+  .precio { font-family: var(--titulo); font-weight: 800; font-size: 1.25rem; color: var(--brasa); white-space: nowrap; }
+
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1000px; }
+  .galeria img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: var(--carbon); }
+  .creditos { margin-top: 16px; font-size: .85rem; color: #5c554f; max-width: 1000px; }
+  .puntos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 900px; }
+  .puntos h3 { font-family: var(--titulo); font-size: 1.3rem; margin-bottom: 6px; border-left: 5px solid var(--chimichurri); padding-left: 12px; }
+
+  .contacto { background: var(--carbon); color: var(--sal); }
+  .contacto p { margin-bottom: 6px; }
+  .contacto .boton { margin-top: 20px; }
+
+  footer { text-align: center; padding: 24px; font-size: .9rem; background: var(--carbon); color: #bdb6ae; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .galeria { grid-template-columns: 1fr; }
+    .puntos { grid-template-columns: 1fr; gap: 24px; }
+    nav { gap: 14px; font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Don Brasa</a>
+  <nav>
+    <a href="#menu">Menú</a>
+    <a href="#galeria">Fotos</a>
+    <a href="#puntos">Puntos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Carne asada al fuego de leña</h1>
+      <p>Cortes seleccionados, sal gruesa y brasas lentas. Llega con hambre y sal con ganas de volver.</p>
+      <a class="boton" href="#contacto">Reservar mesa</a>
+    </div>
+    <img class="foto-hero" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cooking_steaks.jpg?width=1000" alt="Cortes de carne asándose en la parrilla">
+  </div>
+
+  <section class="menu" id="menu">
+    <h2>Nuestros cortes</h2>
+    <p class="intro">Todos se sirven con yuca frita, ensalada fresca y chimichurri de la casa.</p>
+
+    <div class="corte">
+      <div><h3>Churrasco</h3><p>Lomo fino con huevo frito, jugoso y con buen sabor a brasa. 300 g.</p></div>
+      <span class="precio">$14.50</span>
+    </div>
+    <div class="corte">
+      <div><h3>Chuzo mixto</h3><p>Res, pollo y chorizo en brocheta, con pimiento y cebolla. 350 g.</p></div>
+      <span class="precio">$11.00</span>
+    </div>
+    <div class="corte">
+      <div><h3>Costillas BBQ</h3><p>Cocidas lento y terminadas a la parrilla con salsa ahumada. 500 g.</p></div>
+      <span class="precio">$16.00</span>
+    </div>
+    <div class="corte">
+      <div><h3>Picaña</h3><p>Corte con capa de grasa que se derrite en la brasa. 400 g.</p></div>
+      <span class="precio">$18.50</span>
+    </div>
+    <div class="corte">
+      <div><h3>Parrillada para dos</h3><p>Churrasco, costillas, chorizo, morcilla y papas al horno.</p></div>
+      <span class="precio">$34.00</span>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <h2>Del fuego a tu mesa</h2>
+    <p class="intro">Así salen nuestros platos de la parrilla.</p>
+    <div class="galeria">
+      <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cooking_grilled_steaks_food.jpg?width=600" alt="Filetes de carne dorándose en la parrilla">
+      <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Angus_New_York.jpg?width=600" alt="Corte de carne a la parrilla listo para servir">
+      <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chorizos-asador.jpg?width=600" alt="Chorizos asándose en el asador">
+    </div>
+    <p class="creditos">Fotos: Wikimedia Commons (Cooking steaks, Cooking grilled steaks food, Grilled Angus New York, Chorizos asador). Revisa la licencia de cada una en su página de Commons antes de publicar.</p>
+  </section>
+
+  <section id="puntos">
+    <h2>¿Cómo lo prefieres?</h2>
+    <p class="intro">Dinos el punto de cocción al pedir y lo asamos a tu gusto.</p>
+    <div class="puntos">
+      <div><h3>Jugoso</h3><p>Centro rosado y muy tierno. Sellado fuerte por fuera.</p></div>
+      <div><h3>Término medio</h3><p>Centro tibio y rosa pálido. El punto más pedido.</p></div>
+      <div><h3>Bien cocido</h3><p>Sin rosado, firme y dorado por completo.</p></div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <h2>Visítanos</h2>
+    <p>Av. Principal 123, Guayaquil</p>
+    <p>Martes a domingo, de 12:00 a 22:00</p>
+    <p>WhatsApp: 099 000 0000</p>
+    <a class="boton" href="https://wa.me/593990000000">Reservar por WhatsApp</a>
+  </section>
+</main>
+
+<footer>© 2026 Parrilla Don Brasa. Todos los derechos reservados.</footer>
+
+</body>
+</html>
